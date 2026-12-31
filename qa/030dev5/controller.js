@@ -1,0 +1,2 @@
+function sync(){if(paused||homeActive||!aiMode())return;gameCancel(job);job=null;if(s.end){visible=false;return}if(s.turn===1){visible=false;job=gameLater(()=>{if(!aiMode()||s.end||s.turn!==1)return;if(gameNow()<animationUntil){sync();return}msg=botStep(s,committedMode==='ai');visible=false;render()},850)}else if(!visible){visible=true;arm()}}
+function arm(){deadline=gameNow()+1000*({normal:20,drawn:10,attack:10,combo:10,wish:10,swap:10,bundle:15}[s.phase]||20)}const $=id=>document.getElementById(id);
